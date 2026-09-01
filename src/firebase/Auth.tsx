@@ -10,9 +10,6 @@ import {
 } from "firebase/auth";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 
-/**
- * Creates a user in Auth AND saves their details to Firestore
- */
 export const doCreateUserWithEmailAndPassword = async (
   email: string,
   password: string,
@@ -37,9 +34,6 @@ export const doCreateUserWithEmailAndPassword = async (
   return userCredential;
 };
 
-/**
- * Sign In with Email & Password
- */
 export const doSignInWithEmailAndPassword = async (
   email: string,
   password: string
@@ -52,15 +46,10 @@ export const doSignInWithEmailAndPassword = async (
   }
 };
 
-/**
- * Sign In with Google
- */
 export const doSignInWithGoogle = async () => {
   const provider = new GoogleAuthProvider();
   const userCredential = await signInWithPopup(auth, provider);
   const user = userCredential.user;
-
-  // Save to Firestore only if first time (don't overwrite existing data)
   const docRef = doc(db, "supermarkets", user.uid);
   const existing = await getDoc(docRef);
 
@@ -74,27 +63,17 @@ export const doSignInWithGoogle = async () => {
       createdAt: new Date().toISOString(),
     });
   }
-
   return userCredential;
 };
 
-/**
- * Sign Out
- */
 export const doSignOut = async () => {
   return signOut(auth);
 };
 
-/**
- * Password Reset
- */
 export const doPasswordReset = async (email: string) => {
   return sendPasswordResetEmail(auth, email);
 };
 
-/**
- * Password Update
- */
 export const doPasswordUpdate = async (password: string) => {
   if (!auth.currentUser) throw new Error("No user is signed in");
   return updatePassword(auth.currentUser, password);

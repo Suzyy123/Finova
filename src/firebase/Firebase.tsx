@@ -3,7 +3,6 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-// Your Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyD20qfJOqn_o29sGNWxOYcDj-HUSDjLx0Y",
   authDomain: "finova-97fde.firebaseapp.com",
@@ -15,12 +14,9 @@ const firebaseConfig = {
   measurementId: "G-QF6CXQCSNX",
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Firebase services
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Optional default export
 export default app;
